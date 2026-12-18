@@ -180,6 +180,8 @@
     <string name="disable_secure_flag_sum">Removes WhatsApp\'s FLAG_SECURE window protection. Off by default; enable only if you want screenshots to work.</string>
     <string name="block_updates">Block WhatsApp Updates</string>
     <string name="block_updates_sum">Prevents WhatsApp and WhatsApp Business from installing updates while the module is active.</string>
+    <string name="predictive_back">Predictive Back Animation</string>
+    <string name="predictive_back_sum">Forces WhatsApp to use Android\'s predictive back gesture animation. Requires Android 13 or newer.</string>
     <string name="phone_call">Phone Call</string>
     <string name="whatsapp_call">Whatsapp Call</string>
     <string name="home_screen">Home Screen</string>

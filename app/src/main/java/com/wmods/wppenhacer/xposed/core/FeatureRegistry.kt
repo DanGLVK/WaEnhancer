@@ -25,6 +25,7 @@ import com.wmods.wppenhacer.xposed.features.general.DeletedBackupViewer
 import com.wmods.wppenhacer.xposed.features.general.DeletedMessageCapture
 import com.wmods.wppenhacer.xposed.features.general.NewChat
 import com.wmods.wppenhacer.xposed.features.general.Others
+import com.wmods.wppenhacer.xposed.features.general.PredictiveBack
 import com.wmods.wppenhacer.xposed.features.general.PinnedLimit
 import com.wmods.wppenhacer.xposed.features.general.PropsHook
 import com.wmods.wppenhacer.xposed.features.general.SeenTick
@@ -111,6 +112,7 @@ internal object FeatureRegistry {
         MediaQuality::class.java,
         NewChat::class.java,
         Others::class.java,
+        PredictiveBack::class.java,
         PinnedLimit::class.java,
         CustomTime::class.java,
         ShareLimit::class.java,

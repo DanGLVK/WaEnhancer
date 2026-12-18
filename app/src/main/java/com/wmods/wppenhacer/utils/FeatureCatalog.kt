@@ -61,6 +61,11 @@ object FeatureCatalog {
             general, "general_home", "update", "block", "prevent"
         )
         add(
+            catalog, context, "predictive_back", R.string.predictive_back,
+            R.string.predictive_back_sum, SearchableFeature.Category.GENERAL_HOME,
+            general, "general_home", "back", "gesture", "predictive", "animation", "navigation"
+        )
+        add(
             catalog, context, "disable_secure_flag", R.string.disable_secure_flag,
             R.string.disable_secure_flag_sum, SearchableFeature.Category.GENERAL_HOME,
             general, "general_home", "screenshot", "secure", "flag", "record"

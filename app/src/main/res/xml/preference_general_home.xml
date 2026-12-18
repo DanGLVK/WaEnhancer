@@ -42,6 +42,12 @@
 
         <rikka.material.preference.MaterialSwitchPreference
             app:defaultValue="false"
+            app:key="predictive_back"
+            app:summary="@string/predictive_back_sum"
+            app:title="@string/predictive_back" />
+
+        <rikka.material.preference.MaterialSwitchPreference
+            app:defaultValue="false"
             app:key="disable_secure_flag"
             app:summary="@string/disable_secure_flag_sum"
             app:title="@string/disable_secure_flag" />
