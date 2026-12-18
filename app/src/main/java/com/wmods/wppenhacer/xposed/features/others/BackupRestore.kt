@@ -23,6 +23,8 @@ class BackupRestore(loader: ClassLoader, preferences: SharedPreferences) :
         return "BackupRestore"
     }
 
+    override fun isEnabled(): Boolean = xprefs.getBoolean("force_restore_backup_feature", false)
+
     override fun doHook() {
         if (!xprefs.getBoolean("force_restore_backup_feature", false)) return
 

@@ -50,6 +50,8 @@ class AudioTranscript(
     private var transcriptionQueue: Any? = null
 
     @Throws(Throwable::class)
+    override fun isEnabled(): Boolean = xprefs.getBoolean(PREF_AUDIO_TRANSCRIPTION, false)
+
     override fun doHook() {
         if (!xprefs.getBoolean(PREF_AUDIO_TRANSCRIPTION, false)) {
             return

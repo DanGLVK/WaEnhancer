@@ -57,6 +57,9 @@ class FilterGroups(
         }
 
     @Throws(Throwable::class)
+    override fun isEnabled(): Boolean =
+        xprefs.getBoolean("filtergroups", false) && !xprefs.getBoolean("separategroups", false)
+
     override fun doHook() {
         if (!xprefs.getBoolean(
                 "filtergroups",

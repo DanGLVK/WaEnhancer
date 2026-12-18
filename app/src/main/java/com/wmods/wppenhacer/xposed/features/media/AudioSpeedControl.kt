@@ -32,6 +32,10 @@ class AudioSpeedControl(classLoader: ClassLoader, preferences: SharedPreferences
     private val changed = AtomicBoolean(false)
 
     @SuppressLint("SetTextI18n", "ClickableViewAccessibility", "DefaultLocale")
+    override fun isEnabled(): Boolean =
+        xprefs.getBoolean("audio_speed_control", true) ||
+                xprefs.getFloat("voicenote_speed", 2.0f) != 2.0f
+
     override fun doHook() {
         val voicenoteSpeed = xprefs.getFloat("voicenote_speed", 2.0f)
         val hasCustomSpeed = voicenoteSpeed != 2.0f

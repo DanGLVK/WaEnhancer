@@ -21,6 +21,8 @@ class GoogleTranslate(loader: ClassLoader, preferences: SharedPreferences) :
             .dispatcher(Dispatcher().apply { maxRequests = 4; maxRequestsPerHost = 4 }).build()
     }
 
+    override fun isEnabled(): Boolean = xprefs.getBoolean("google_translate", false)
+
     override fun doHook() {
         if (!xprefs.getBoolean("google_translate", false)) return
         // Independent of UnityMessageTranslation and its restricted language packs.

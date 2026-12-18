@@ -176,6 +176,10 @@
     <string name="seentick_menu">Show Button in 3 dot Menu</string>
     <string name="seentick_screen">Show Button in Screen</string>
     <string name="verbose_logs">Enable Verbose Logs for Debugger</string>
+    <string name="disable_secure_flag">Allow Screenshots and Screen Recording</string>
+    <string name="disable_secure_flag_sum">Removes WhatsApp\'s FLAG_SECURE window protection. Off by default; enable only if you want screenshots to work.</string>
+    <string name="block_updates">Block WhatsApp Updates</string>
+    <string name="block_updates_sum">Prevents WhatsApp and WhatsApp Business from installing updates while the module is active.</string>
     <string name="phone_call">Phone Call</string>
     <string name="whatsapp_call">Whatsapp Call</string>
     <string name="home_screen">Home Screen</string>

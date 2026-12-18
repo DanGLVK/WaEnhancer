@@ -24,6 +24,8 @@ class Tasker(loader: ClassLoader, preferences: SharedPreferences) : Feature(load
     }
 
     @Throws(Throwable::class)
+    override fun isEnabled(): Boolean = xprefs.getBoolean("tasker", false)
+
     override fun doHook() {
         taskerEnabled = xprefs.getBoolean("tasker", false)
         if (!taskerEnabled) return

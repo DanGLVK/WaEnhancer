@@ -33,6 +33,10 @@ import java.util.concurrent.atomic.AtomicReference
 class ToastViewer(classLoader: ClassLoader, preferences: SharedPreferences) :
     Feature(classLoader, preferences) {
 
+    override fun isEnabled(): Boolean =
+        xprefs.getBoolean("toast_viewed_message", false) ||
+                xprefs.getBoolean("toast_viewed_status", false)
+
     override fun doHook() {
         val toastViewedMessage = xprefs.getBoolean("toast_viewed_message", false)
         val toastViewedStatus = xprefs.getBoolean("toast_viewed_status", false)

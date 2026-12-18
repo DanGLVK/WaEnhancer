@@ -5,6 +5,7 @@ import com.highcapable.kavaref.KavaRef.Companion.resolve
 import com.highcapable.yukihookapi.extension.kavaref.hookAll
 import com.highcapable.yukihookapi.hook.entity.YukiBaseHooker
 import com.wmods.wppenhacer.xposed.core.FeatureLoader
+import com.wmods.wppenhacer.xposed.core.RemotePrefs
 import java.io.IOException
 
 object AntiUpdater : YukiBaseHooker() {
@@ -14,6 +15,7 @@ object AntiUpdater : YukiBaseHooker() {
             name = "createSession"
         }.hookAll {
             before {
+                if (RemotePrefs.instance?.getBoolean("block_updates", true) == false) return@before
                 val session = args[0] as? PackageInstaller.SessionParams ?: return@before
                 val target = session.javaClass.getDeclaredField("mPackageName")
                     .apply { isAccessible = true }.get(session)

@@ -18,6 +18,15 @@ abstract class Feature(
     override fun onHook() {
     }
 
+    /**
+     * Whether this feature has anything to install with the current preferences.
+     *
+     * [FeatureLoader] checks this before calling [doHook], so features that are fully
+     * disabled can skip their expensive class lookups and never install a hook.
+     * Implementations must only read preferences here and must not touch the host app.
+     */
+    open fun isEnabled(): Boolean = true
+
     @Throws(Throwable::class)
     abstract fun doHook()
 

@@ -15,6 +15,8 @@ import com.wmods.wppenhacer.xposed.core.devkit.UnobfuscatorCache
 
 class CallType(loader: ClassLoader, preferences: SharedPreferences) :
     Feature(loader, preferences) {
+    override fun isEnabled(): Boolean = xprefs.getBoolean("calltype", false)
+
     override fun doHook() {
         if (!xprefs.getBoolean("calltype", false)) return
 

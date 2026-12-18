@@ -99,6 +99,8 @@ class MediaPreview(
     @Volatile
     private var lastProgressPostAt = 0L
 
+    override fun isEnabled(): Boolean = xprefs.getBoolean("media_preview", true)
+
     override fun doHook() {
         if (!xprefs.getBoolean("media_preview", true)) return
 

@@ -40,6 +40,17 @@ class HideSeen(loader: ClassLoader, preferences: SharedPreferences) :
     private var hideReadGroup = false
     private var hideStatusView = false
 
+    override fun isEnabled(): Boolean =
+        xprefs.getBoolean("hideread", false) ||
+                xprefs.getBoolean("hideread_group", false) ||
+                xprefs.getBoolean("hideaudioseen", false) ||
+                xprefs.getBoolean("hideonceseen", false) ||
+                xprefs.getBoolean("hidestatusview", false) ||
+                xprefs.getBoolean("hidereceipt", false) ||
+                xprefs.getBoolean("hidereceipt_unknown", false) ||
+                WppCore.getPrivBoolean("ghostmode", false) ||
+                (xprefs.getString("custom_privacy_type", "0") ?: "0") != "0"
+
     override fun doHook() {
         loadPreferences()
         hookSendReadReceiptJob()

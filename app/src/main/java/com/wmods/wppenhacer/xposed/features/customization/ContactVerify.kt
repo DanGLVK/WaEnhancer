@@ -50,6 +50,8 @@ class ContactVerify(loader: ClassLoader, preferences: SharedPreferences) :
     }
 
     @SuppressLint("ResourceType")
+    override fun isEnabled(): Boolean = xprefs.getBoolean("verify_blocked_contact", false)
+
     override fun doHook() {
         if (!xprefs.getBoolean("verify_blocked_contact", false)) return
 

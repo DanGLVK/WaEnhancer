@@ -29,6 +29,8 @@ class CaptureDevice(classLoader: ClassLoader, xprefs: SharedPreferences) : Featu
         }
     }
 
+    override fun isEnabled(): Boolean = xprefs.getBoolean("capture_device", false)
+
     override fun doHook() {
         if (!xprefs.getBoolean("capture_device", false)) return
 

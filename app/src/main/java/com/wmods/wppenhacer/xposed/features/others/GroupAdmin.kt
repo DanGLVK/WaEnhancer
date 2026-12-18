@@ -26,6 +26,8 @@ class GroupAdmin(classLoader: ClassLoader, preferences: SharedPreferences) :
     private var nameInGroupId: Int = -1
     private var nameInGroupTvId: Int = -1
 
+    override fun isEnabled(): Boolean = xprefs.getBoolean("admin_grp", false)
+
     override fun doHook() {
         if (!xprefs.getBoolean("admin_grp", false)) return
 

@@ -119,6 +119,9 @@ class CustomPrivacy(
         }
     }
 
+    override fun isEnabled(): Boolean =
+        (xprefs.getString("custom_privacy_type", "0") ?: "0") != "0"
+
     override fun doHook() {
         if (Utils.xprefs.getString("custom_privacy_type", "0") == "0") return
 

@@ -213,6 +213,12 @@ class AntiRevoke(loader: ClassLoader, preferences: SharedPreferences) :
 
     private val mainHandler = Handler(Looper.getMainLooper())
 
+    override fun isEnabled(): Boolean {
+        val messageMode = xprefs.getString("antirevoke", "0")?.toIntOrNull() ?: 0
+        val statusMode = xprefs.getString("antirevokestatus", "0")?.toIntOrNull() ?: 0
+        return messageMode != 0 || statusMode != 0 || xprefs.getBoolean("toastdeleted", false)
+    }
+
     override fun doHook() {
         WppCore.addListenerActivity { activity, type ->
             if (activity.javaClass.simpleName == "Conversation" &&

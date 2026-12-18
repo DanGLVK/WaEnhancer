@@ -141,6 +141,8 @@ class DeletedBackupViewer(
         }
     }
 
+    override fun isEnabled(): Boolean = xprefs.getBoolean("deleted_message_capture", false)
+
     override fun doHook() {
         if (!xprefs.getBoolean("deleted_message_capture", false)) return
 

@@ -3,18 +3,12 @@ package com.wmods.wppenhacer
 import android.annotation.SuppressLint
 import android.app.Application
 import android.app.Instrumentation
-import android.content.ContextWrapper
-import android.view.Window
-import android.view.WindowManager
 import com.highcapable.kavaref.KavaRef.Companion.resolve
 import com.highcapable.yukihookapi.YukiHook
 import com.highcapable.yukihookapi.annotation.xposed.YukiHookLibXposedEntry
-import com.highcapable.yukihookapi.extension.kavaref.hook
 import com.highcapable.yukihookapi.extension.kavaref.hookAll
 import com.highcapable.yukihookapi.hook.factory.encase
 import com.highcapable.yukihookapi.hook.factory.injectModuleResources
-import com.highcapable.yukihookapi.hook.log.YLog
-import com.highcapable.yukihookapi.hook.param.PackageParam
 import com.highcapable.yukihookapi.hook.xposed.YukiHookXposedModule
 import com.wmods.wppenhacer.xposed.AntiUpdater
 import com.wmods.wppenhacer.xposed.bridge.ScopeHook
@@ -48,7 +42,6 @@ class WppXposed : YukiHookXposedModule {
             if (packageName == FeatureLoader.PACKAGE_WPP && !App.isOriginalPackage) return@loadApp
 
             withProcess(mainProcessName) {
-                disableSecureFlag(this)
                 loadHooker(GlobalResourceHooker())
 
                 Instrumentation::class.resolve().method {
@@ -66,35 +59,6 @@ class WppXposed : YukiHookXposedModule {
                     }
                 }
             }
-        }
-    }
-
-    private fun disableSecureFlag(param: PackageParam) {
-        param.apply {
-            Window::class.resolve().apply {
-                firstMethod {
-                    name = "setFlags"
-                    parameters(Int::class, Int::class)
-                }.hook {
-                    before {
-                        args[0] = (args[0] as Int) and WindowManager.LayoutParams.FLAG_SECURE.inv()
-                        args[1] = (args[1] as Int) and WindowManager.LayoutParams.FLAG_SECURE.inv()
-                    }
-                }
-
-                firstMethod {
-                    name = "addFlags"
-                    parameters(Int::class)
-                }.hook {
-                    before {
-                        val newFlags =
-                            (args[0] as Int) and WindowManager.LayoutParams.FLAG_SECURE.inv()
-                        args[0] = newFlags
-                        if (newFlags == 0) result = null
-                    }
-                }
-            }
-            YLog.debug("Secure flag disabled successfully")
         }
     }
 }

@@ -34,6 +34,8 @@ import com.wmods.wppenhacer.xposed.utils.Utils
 class ShowEditMessage(loader: ClassLoader, preferences: SharedPreferences) :
     Feature(loader, preferences) {
 
+    override fun isEnabled(): Boolean = xprefs.getBoolean("antieditmessages", false)
+
     override fun doHook() {
         if (!xprefs.getBoolean("antieditmessages", false)) return
 

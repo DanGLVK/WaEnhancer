@@ -20,6 +20,8 @@ class TextStatusComposer(
     private var customBackgroundColor: Int? = null
 
     @Throws(Throwable::class)
+    override fun isEnabled(): Boolean = xprefs.getBoolean("statuscomposer", false)
+
     override fun doHook() {
         if (!xprefs.getBoolean("statuscomposer", false)) return
 

@@ -14,6 +14,12 @@ class TypingPrivacy(
 ) : Feature(loader, preferences) {
 
     @Throws(Throwable::class)
+    override fun isEnabled(): Boolean =
+        WppCore.getPrivBoolean("ghostmode", false) ||
+                xprefs.getBoolean("ghostmode_t", false) ||
+                xprefs.getBoolean("ghostmode_r", false) ||
+                (xprefs.getString("custom_privacy_type", "0") ?: "0") != "0"
+
     override fun doHook() {
         val ghostmode = WppCore.getPrivBoolean("ghostmode", false)
         val ghostmodeT = xprefs.getBoolean("ghostmode_t", false)

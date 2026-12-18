@@ -14,6 +14,8 @@ import com.wmods.wppenhacer.xposed.utils.Utils
 class CopyStatus(classLoader: ClassLoader, preferences: SharedPreferences) :
     Feature(classLoader, preferences) {
 
+    override fun isEnabled(): Boolean = xprefs.getBoolean("copystatus", false)
+
     override fun doHook() {
         if (!xprefs.getBoolean("copystatus", false)) return
 

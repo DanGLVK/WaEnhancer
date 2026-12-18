@@ -17,6 +17,9 @@ class NativeFloatingNavigation(loader: ClassLoader, preferences: SharedPreferenc
     private var indicatorColorSetter: Method? = null
     private var indicatorColorGetter: Method? = null
 
+    override fun isEnabled(): Boolean =
+        xprefs.getBoolean(PREF_KEY, false) && !xprefs.getBoolean("floating_bottom_bar", false)
+
     override fun doHook() {
         if (!xprefs.getBoolean(PREF_KEY, false)) return
         if (xprefs.getBoolean(FLOATING_BOTTOM_BAR_KEY, false)) return

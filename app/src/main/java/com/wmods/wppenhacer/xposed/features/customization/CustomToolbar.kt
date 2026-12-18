@@ -46,6 +46,11 @@ class CustomToolbar(loader: ClassLoader, preferences: SharedPreferences) :
     private var mDateExpiration: String? = null
 
     @Throws(Exception::class)
+    override fun isEnabled(): Boolean =
+        xprefs.getBoolean("shownamehome", false) ||
+                xprefs.getBoolean("showbiohome", false) ||
+                (xprefs.getString("typearchive", "0") ?: "0") != "0"
+
     override fun doHook() {
         val showName = xprefs.getBoolean("shownamehome", false)
         val showBio = xprefs.getBoolean("showbiohome", false)

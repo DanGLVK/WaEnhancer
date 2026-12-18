@@ -22,6 +22,11 @@ class CallPrivacy(loader: ClassLoader, preferences: SharedPreferences) :
 
     private var mVoipManager: Any? = null
 
+    override fun isEnabled(): Boolean =
+        (xprefs.getString("call_privacy", "0") ?: "0") != "0" ||
+                xprefs.getBoolean("tasker", false) ||
+                (xprefs.getString("custom_privacy_type", "0") ?: "0") != "0"
+
     override fun doHook() {
         val voipManagerClass = Unobfuscator.loadVoipManager(classLoader)
         voipManagerClass.resolve().constructor { }.hookAll {

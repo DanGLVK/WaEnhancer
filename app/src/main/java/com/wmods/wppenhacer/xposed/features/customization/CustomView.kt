@@ -88,6 +88,13 @@ class CustomView(loader: ClassLoader, preferences: SharedPreferences) :
     private val resolvedClasses = HashMap<String, Class<*>?>()
     private val widgetClassCache = HashMap<String, Boolean>()
 
+    override fun isEnabled(): Boolean {
+        if (!xprefs.getBoolean("custom_filters", true)) return false
+        return !TextUtils.isEmpty(xprefs.getString("css_theme", "")) ||
+                !TextUtils.isEmpty(xprefs.getString("folder_theme", "")) ||
+                !TextUtils.isEmpty(xprefs.getString("custom_css", ""))
+    }
+
     override fun doHook() {
         val filterItens = xprefs.getString("css_theme", "") ?: ""
         val folderTheme = xprefs.getString("folder_theme", "") ?: ""

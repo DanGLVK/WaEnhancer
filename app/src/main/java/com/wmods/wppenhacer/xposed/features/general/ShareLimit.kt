@@ -8,6 +8,8 @@ import com.wmods.wppenhacer.xposed.core.devkit.Unobfuscator
 class ShareLimit(classLoader: ClassLoader, xprefs: SharedPreferences) :
     Feature(classLoader, xprefs) {
 
+    override fun isEnabled(): Boolean = xprefs.getBoolean("removeforwardlimit", false)
+
     override fun doHook() {
         if (!xprefs.getBoolean("removeforwardlimit", false)) return
         val multiSelectionLimitInfoClass =

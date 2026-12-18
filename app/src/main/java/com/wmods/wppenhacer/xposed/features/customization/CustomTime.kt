@@ -13,6 +13,11 @@ class CustomTime(loader: ClassLoader, preferences: SharedPreferences) :
     Feature(loader, preferences) {
 
     @Throws(Exception::class)
+    override fun isEnabled(): Boolean =
+        xprefs.getBoolean("segundos", false) ||
+                xprefs.getBoolean("ampm", false) ||
+                (xprefs.getString("text_in_hour", "[TIME]") ?: "[TIME]") != "[TIME]"
+
     override fun doHook() {
         val secondsToTime = xprefs.getBoolean("segundos", false)
         val ampm = xprefs.getBoolean("ampm", false)

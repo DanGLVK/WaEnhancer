@@ -9,9 +9,12 @@ import android.content.Context
 import android.content.SharedPreferences
 import android.content.pm.PackageManager
 import android.os.Bundle
+import android.view.Window
+import android.view.WindowManager
 import android.widget.Toast
 import com.highcapable.kavaref.KavaRef.Companion.resolve
 import com.highcapable.yukihookapi.extension.kavaref.hook
+import com.highcapable.yukihookapi.hook.log.YLog
 import com.highcapable.yukihookapi.hook.entity.YukiBaseHooker
 import com.wmods.wppenhacer.App
 import com.wmods.wppenhacer.BuildConfig
@@ -90,8 +93,12 @@ object FeatureLoader : YukiBaseHooker() {
         initializeModuleContext(application)
 
         val pref = createPreferences(application)
-        Feature.DEBUG = pref.getBoolean("enablelogs", true)
+        Feature.DEBUG = pref.getBoolean("enablelogs", false)
         Utils.xprefs = pref
+
+        if (pref.getBoolean("disable_secure_flag", false)) {
+            hookSecureFlag()
+        }
 
         if (pref.getBoolean("bootloader_spoofer_custom", false)) {
             HookBL.hook(this, loader, pref)
@@ -117,6 +124,38 @@ object FeatureLoader : YukiBaseHooker() {
         ModuleReceivers.sendEnabledBroadcast(application)
 
         YukiLog.log("Loaded Hooks in ${System.currentTimeMillis() - startTime}ms")
+    }
+
+    /**
+     * Removes [WindowManager.LayoutParams.FLAG_SECURE] so screenshots and screen
+     * recording work. Opt-in: WhatsApp's default protection is left untouched unless
+     * the user enables it.
+     */
+    @SuppressLint("DiscouragedPrivateApi")
+    private fun hookSecureFlag() {
+        Window::class.resolve().apply {
+            firstMethod {
+                name = "setFlags"
+                parameters(Int::class, Int::class)
+            }.hook {
+                before {
+                    args[0] = (args[0] as Int) and WindowManager.LayoutParams.FLAG_SECURE.inv()
+                    args[1] = (args[1] as Int) and WindowManager.LayoutParams.FLAG_SECURE.inv()
+                }
+            }
+
+            firstMethod {
+                name = "addFlags"
+                parameters(Int::class)
+            }.hook {
+                before {
+                    val newFlags = (args[0] as Int) and WindowManager.LayoutParams.FLAG_SECURE.inv()
+                    args[0] = newFlags
+                    if (newFlags == 0) result = null
+                }
+            }
+        }
+        YLog.debug("Secure flag disabled successfully")
     }
 
     private fun createPreferences(application: Application): SharedPreferences =
@@ -253,8 +292,12 @@ object FeatureLoader : YukiBaseHooker() {
                         .getConstructor(ClassLoader::class.java, SharedPreferences::class.java)
                         .newInstance(loader, pref)
                     pluginName = plugin.getPluginName()
-                    loadHooker(plugin)
-                    plugin.doHook()
+                    if (plugin.isEnabled()) {
+                        loadHooker(plugin)
+                        plugin.doHook()
+                    } else if (Feature.DEBUG) {
+                        YLog.debug("Skipped Plugin $pluginName (disabled)")
+                    }
                 } catch (e: Throwable) {
                     YukiLog.log(e)
                     errors.add(LoadError.from(clazz.simpleName, versionWpp, e))

@@ -37,7 +37,6 @@ class UnobfuscatorCache private constructor(private val mApplication: Applicatio
     init {
         try {
             checkVersionAndResetIfNeeded()
-            initCacheStrings()
         } catch (e: Exception) {
             throw RuntimeException("Can't initialize UnobfuscatorCache: ${e.message}", e)
         }
@@ -405,18 +404,6 @@ class UnobfuscatorCache private constructor(private val mApplication: Applicatio
     fun putHookInt(key: String, value: Int) = cacheStore.putInt(NAMESPACE_HOOKS, key, value)
 
     // ==================== Strings ====================
-
-    private fun initCacheStrings() {
-        listOf(
-            "mystatus",
-            "online",
-            "groups",
-            "messagedeleted",
-            "selectcalltype",
-            "lastseensun%s",
-            "updates"
-        ).forEach { getOfuscateIDString(it) }
-    }
 
     private fun loadReverseResourceMapFromCache(): Boolean {
         if (!reverseResourceMapFile.isFile) return false

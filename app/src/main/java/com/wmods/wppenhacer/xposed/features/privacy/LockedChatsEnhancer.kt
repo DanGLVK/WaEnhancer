@@ -32,6 +32,8 @@ class LockedChatsEnhancer(classLoader: ClassLoader, preferences: SharedPreferenc
     private val rawJidMethods = ConcurrentHashMap<Class<*>, Method>()
     private val pendingInitialItem = Collections.synchronizedMap(WeakHashMap<Any, Int>())
 
+    override fun isEnabled(): Boolean = xprefs.getBoolean("lockedchats_enhancer", false)
+
     override fun doHook() {
         if (!xprefs.getBoolean("lockedchats_enhancer", false)) return
 

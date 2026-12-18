@@ -12,6 +12,8 @@ class ChatFilters(classLoader: ClassLoader, preferences: SharedPreferences) :
     Feature(classLoader, preferences) {
 
 
+    override fun isEnabled(): Boolean = xprefs.getBoolean("separategroups", false)
+
     override fun doHook() {
         if (!xprefs.getBoolean("separategroups", false)) return
 

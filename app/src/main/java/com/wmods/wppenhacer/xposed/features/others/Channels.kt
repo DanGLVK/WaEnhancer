@@ -31,6 +31,9 @@ class Channels(loader: ClassLoader, preferences: SharedPreferences) : Feature(lo
         }
     }
 
+    override fun isEnabled(): Boolean =
+        xprefs.getBoolean("channels", false) || xprefs.getBoolean("removechannel_rec", false)
+
     override fun doHook() {
         val channels = xprefs.getBoolean("channels", false)
         val removechannelRec = xprefs.getBoolean("removechannel_rec", false)

@@ -26,6 +26,8 @@ import com.wmods.wppenhacer.xposed.utils.Utils
 class CopySelectionMessage(classLoader: ClassLoader, xprefs: SharedPreferences) :
     Feature(classLoader, xprefs) {
 
+    override fun isEnabled(): Boolean = xprefs.getBoolean("copy_selection_message", false)
+
     override fun doHook() {
         if (!xprefs.getBoolean("copy_selection_message", false)) return
 

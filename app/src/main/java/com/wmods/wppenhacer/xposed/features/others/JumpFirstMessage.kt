@@ -34,6 +34,12 @@ import java.util.WeakHashMap
 class JumpFirstMessage(classLoader: ClassLoader, preferences: SharedPreferences) :
     Feature(classLoader, preferences) {
 
+    override fun isEnabled(): Boolean {
+        val fallback =
+            if (xprefs.getBoolean("jump_first_message", false)) MODE_MENU else MODE_DISABLED
+        return (xprefs.getString("jump_first_message_mode", null) ?: fallback) != MODE_DISABLED
+    }
+
     override fun doHook() {
         val mode = xprefs.getString(
             "jump_first_message_mode",

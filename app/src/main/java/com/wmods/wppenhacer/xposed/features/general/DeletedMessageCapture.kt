@@ -21,6 +21,8 @@ class DeletedMessageCapture(classLoader: ClassLoader, preferences: SharedPrefere
     Feature(classLoader, preferences) {
 
     @Throws(Throwable::class)
+    override fun isEnabled(): Boolean = xprefs.getBoolean("deleted_message_capture", false)
+
     override fun doHook() {
         if (!xprefs.getBoolean("deleted_message_capture", false)) return
 

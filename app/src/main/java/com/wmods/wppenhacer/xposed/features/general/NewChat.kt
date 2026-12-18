@@ -17,6 +17,8 @@ import com.wmods.wppenhacer.xposed.utils.Utils
 
 class NewChat(loader: ClassLoader, preferences: SharedPreferences) : Feature(loader, preferences) {
 
+    override fun isEnabled(): Boolean = xprefs.getBoolean("newchat", true)
+
     override fun doHook() {
         if (!xprefs.getBoolean("newchat", true)) return
 

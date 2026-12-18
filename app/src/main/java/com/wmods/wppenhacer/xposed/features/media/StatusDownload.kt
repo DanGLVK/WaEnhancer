@@ -26,6 +26,8 @@ class StatusDownload(loader: ClassLoader, preferences: SharedPreferences) :
 
     private val mainHandler = Handler(Looper.getMainLooper())
 
+    override fun isEnabled(): Boolean = xprefs.getBoolean("downloadstatus", false)
+
     override fun doHook() {
         if (!xprefs.getBoolean("downloadstatus", false)) return
 

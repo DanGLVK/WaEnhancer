@@ -10,6 +10,8 @@ import com.wmods.wppenhacer.xposed.core.devkit.Unobfuscator.loadDndModeMethod
 
 class DndMode(loader: ClassLoader, preferences: SharedPreferences) : Feature(loader, preferences) {
 
+    override fun isEnabled(): Boolean = getPrivBoolean("dndmode", false)
+
     override fun doHook() {
         if (!getPrivBoolean("dndmode", false)) return
         loadDndModeMethod(classLoader).hook().intercept()

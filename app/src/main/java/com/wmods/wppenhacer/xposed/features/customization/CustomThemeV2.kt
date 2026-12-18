@@ -165,6 +165,14 @@ class CustomThemeV2(loader: ClassLoader, preferences: SharedPreferences) :
     private var colorsReady = false
 
     @Throws(Throwable::class)
+    override fun isEnabled(): Boolean {
+        if (xprefs.getBoolean("changecolor", false)) return true
+        if (xprefs.getBoolean("wallpaper", false)) return true
+        if (DesignUtils.shouldUseMonetColors(xprefs)) return true
+        val props = Utils.getProperties(xprefs, "custom_css", "custom_filters")
+        return props.getProperty("change_colors") == "true" || props.containsKey("wallpaper")
+    }
+
     override fun doHook() {
         properties = Utils.getProperties(xprefs, "custom_css", "custom_filters")
         hookTheme()

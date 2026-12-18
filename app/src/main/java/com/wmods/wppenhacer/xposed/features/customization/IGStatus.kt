@@ -49,6 +49,9 @@ class IGStatus(loader: ClassLoader, preferences: SharedPreferences) : Feature(lo
     )
 
     @Throws(Throwable::class)
+    override fun isEnabled(): Boolean =
+        xprefs.getBoolean("igstatus", false) && !xprefs.getBoolean("native_igstatus", false)
+
     override fun doHook() {
         if (!xprefs.getBoolean("igstatus", false)) return
         if (xprefs.getBoolean("native_igstatus", false)) return

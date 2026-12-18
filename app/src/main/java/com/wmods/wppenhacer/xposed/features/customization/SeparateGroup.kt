@@ -93,6 +93,8 @@ class SeparateGroup(loader: ClassLoader, preferences: SharedPreferences) :
 
     }
 
+    override fun isEnabled(): Boolean = xprefs.getBoolean("separategroups", false)
+
     override fun doHook() {
         val bottomNavigationViewCls = Unobfuscator.loadBottomNavigationViewClass(classLoader)
         bottomNavigationViewCls.resolve().firstMethod {

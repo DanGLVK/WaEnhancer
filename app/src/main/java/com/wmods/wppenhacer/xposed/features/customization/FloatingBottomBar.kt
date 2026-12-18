@@ -42,6 +42,8 @@ class FloatingBottomBar(loader: ClassLoader, preferences: SharedPreferences) :
     private val fabLiftListeners = WeakHashMap<View, ViewTreeObserver.OnPreDrawListener>()
     private var fabIds: Set<Int> = emptySet()
 
+    override fun isEnabled(): Boolean = xprefs.getBoolean("floating_bottom_bar", false)
+
     override fun doHook() {
         if (!xprefs.getBoolean("floating_bottom_bar", false)) return
 

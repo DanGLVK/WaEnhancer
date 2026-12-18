@@ -587,6 +587,7 @@ class Others(loader: ClassLoader, preferences: SharedPreferences) : Feature(load
 
     private fun animationList() {
         val animation = xprefs.getString("animation_list", "default") ?: "default"
+        if (animation == "default" && !properties.containsKey("home_list_animation")) return
 
         val onChangeStatus = Unobfuscator.loadOnChangeStatus(classLoader)
         logDebug(Unobfuscator.getMethodDescriptor(onChangeStatus))
@@ -722,6 +723,9 @@ class Others(loader: ClassLoader, preferences: SharedPreferences) : Feature(load
     }
 
     private fun showOnline(showOnline: Boolean) {
+        // Also feeds the Tasker "contact_online" event; otherwise leave WhatsApp alone.
+        if (!showOnline && !xprefs.getBoolean("tasker", false)) return
+
         val checkOnlineMethod = Unobfuscator.loadCheckOnlineMethod(classLoader)
         checkOnlineMethod.hook {
             before {

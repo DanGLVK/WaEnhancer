@@ -10,6 +10,8 @@ import com.wmods.wppenhacer.xposed.core.devkit.Unobfuscator.loadViewOnceMethod
 class ViewOnce(loader: ClassLoader, preferences: SharedPreferences) :
     Feature(loader, preferences) {
 
+    override fun isEnabled(): Boolean = xprefs.getBoolean("viewonce", false)
+
     override fun doHook() {
         if (!xprefs.getBoolean("viewonce", false)) return
 

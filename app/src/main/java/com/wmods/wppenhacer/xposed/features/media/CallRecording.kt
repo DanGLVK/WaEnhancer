@@ -64,6 +64,8 @@ class CallRecording(
         }
 
     @Throws(Throwable::class)
+    override fun isEnabled(): Boolean = xprefs.getBoolean("call_recording_enable", false)
+
     override fun doHook() {
         if (!xprefs.getBoolean("call_recording_enable", false)) {
             logDebug("WaEnhancer: Call Recording is disabled")

@@ -56,6 +56,16 @@ object FeatureCatalog {
             "automatic"
         )
         add(
+            catalog, context, "block_updates", R.string.block_updates,
+            R.string.block_updates_sum, SearchableFeature.Category.GENERAL_HOME,
+            general, "general_home", "update", "block", "prevent"
+        )
+        add(
+            catalog, context, "disable_secure_flag", R.string.disable_secure_flag,
+            R.string.disable_secure_flag_sum, SearchableFeature.Category.GENERAL_HOME,
+            general, "general_home", "screenshot", "secure", "flag", "record"
+        )
+        add(
             catalog, context, "disable_expiration", R.string.disable_whatsapp_expiration,
             R.string.disable_whatsapp_expiration_sum, SearchableFeature.Category.GENERAL_HOME,
             general, "general_home", "expiration", "version"

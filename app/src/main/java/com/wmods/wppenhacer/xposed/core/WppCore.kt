@@ -265,14 +265,20 @@ object WppCore {
         val fallbackClient =
             if (preferredOrder == 0) BridgeClientKt(context) else ProviderClientKt()
 
-        if (tryConnectBridge(primaryClient)) return
-
-        if (tryConnectBridge(fallbackClient)) {
-            val newPreferredOrder = if (preferredOrder == 0) 1 else 0
-            cache.putHookInt("preferredOrder", newPreferredOrder)
-            return
-        }
-        YukiLog.log("Bridge not connected, continuing without it")
+        // Never block WhatsApp's startup on a cross-process bind. The bridge is only
+        // needed lazily (file operations, call recording, custom views); connect in the
+        // background so the first real use finds it ready, and let
+        // getClientBridge() connect on demand if this attempt has not finished yet.
+        client = primaryClient
+        Thread({
+            if (tryConnectBridge(primaryClient)) return@Thread
+            if (tryConnectBridge(fallbackClient)) {
+                val newPreferredOrder = if (preferredOrder == 0) 1 else 0
+                cache.putHookInt("preferredOrder", newPreferredOrder)
+            } else {
+                YukiLog.log("Bridge not connected, continuing without it")
+            }
+        }, "WAE-BridgeConnect").apply { isDaemon = true }.start()
     }
 
     @JvmStatic
@@ -740,11 +746,13 @@ object WppCore {
         if (!isBridgeConnected()) {
             synchronized(WppCore::class.java) {
                 if (!isBridgeConnected()) {
-                    if (client == null) {
-                        throw Exception("Bridge client not initialized")
-                    }
-                    client?.tryReconnect()
-                    if (!isBridgeConnected()) {
+                    val currentClient = client ?: throw Exception("Bridge client not initialized")
+                    // Blocking on demand: the background warm-up started in initBridge()
+                    // may still be running, so do not rely on its fire-and-forget path.
+                    val connected = runCatching {
+                        runBlocking { currentClient.connect() }
+                    }.getOrDefault(false)
+                    if (!connected) {
                         throw Exception("Failed connect to Bridge")
                     }
                 }

@@ -145,6 +145,11 @@ class SeenTick(
         return messageMap[messageId]?.get()
     }
 
+    override fun isEnabled(): Boolean {
+        val tickType = xprefs.getString("seentick", "0")?.toIntOrNull() ?: 0
+        return tickType != 0 || xprefs.getBoolean("blueonreply", false)
+    }
+
     override fun doHook() {
         waJobManagerMethod = Unobfuscator.loadBlueOnReplayWaJobManagerMethod(classLoader)
         mSendReadClass = Unobfuscator.findFirstClassUsingName(

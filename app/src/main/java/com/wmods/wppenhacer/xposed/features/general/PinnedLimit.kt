@@ -15,6 +15,8 @@ class PinnedLimit(
 ) : Feature(loader, preferences) {
 
     @SuppressLint("DiscouragedApi")
+    override fun isEnabled(): Boolean = xprefs.getBoolean(PINNED_LIMIT_PREF_KEY, false)
+
     override fun doHook() {
         if (!xprefs.getBoolean(PINNED_LIMIT_PREF_KEY, false)) return
 

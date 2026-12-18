@@ -35,6 +35,18 @@
             app:title="@string/update_check" />
 
         <rikka.material.preference.MaterialSwitchPreference
+            app:defaultValue="true"
+            app:key="block_updates"
+            app:summary="@string/block_updates_sum"
+            app:title="@string/block_updates" />
+
+        <rikka.material.preference.MaterialSwitchPreference
+            app:defaultValue="false"
+            app:key="disable_secure_flag"
+            app:summary="@string/disable_secure_flag_sum"
+            app:title="@string/disable_secure_flag" />
+
+        <rikka.material.preference.MaterialSwitchPreference
             app:defaultValue="false"
             app:key="disable_expiration"
             app:summary="@string/disable_whatsapp_expiration_sum"
@@ -62,7 +74,7 @@
             app:title="@string/hide_launcher_icon" />
 
         <rikka.material.preference.MaterialSwitchPreference
-            app:defaultValue="true"
+            app:defaultValue="false"
             app:key="enablelogs"
             app:title="@string/verbose_logs" />
 

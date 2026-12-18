@@ -48,6 +48,8 @@ class HideSeenView(loader: ClassLoader, preferences: SharedPreferences) :
     Feature(loader, preferences) {
 
     @Throws(Throwable::class)
+    override fun isEnabled(): Boolean = xprefs.getBoolean("hide_seen_view", false)
+
     override fun doHook() {
         if (!xprefs.getBoolean("hide_seen_view", false)) return
 

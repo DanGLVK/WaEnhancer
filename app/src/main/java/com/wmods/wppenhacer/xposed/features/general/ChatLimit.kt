@@ -30,6 +30,11 @@ class ChatLimit(loader: ClassLoader, preferences: SharedPreferences) :
     @Volatile
     private var msgStoreDb: WeakReference<SQLiteDatabase>? = null
 
+    override fun isEnabled(): Boolean =
+        xprefs.getBoolean("antidisappearing", false) ||
+                xprefs.getBoolean("revokeallmessages", false) ||
+                xprefs.getBoolean("removeseemore", false)
+
     override fun doHook() {
         val antiDisappearing = xprefs.getBoolean("antidisappearing", false)
         val revokeallmessages = xprefs.getBoolean("revokeallmessages", false)

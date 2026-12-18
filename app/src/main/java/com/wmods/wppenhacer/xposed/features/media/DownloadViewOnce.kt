@@ -21,6 +21,8 @@ import java.util.concurrent.CompletableFuture
 class DownloadViewOnce(classLoader: ClassLoader, preferences: SharedPreferences) :
     Feature(classLoader, preferences) {
 
+    override fun isEnabled(): Boolean = xprefs.getBoolean("downloadviewonce", false)
+
     override fun doHook() {
         if (xprefs.getBoolean("downloadviewonce", false)) {
             val menuMethod = loadViewOnceDownloadMenuMethod(classLoader)

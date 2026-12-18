@@ -17,6 +17,10 @@ class HideTabs(loader: ClassLoader, preferences: SharedPreferences) : Feature(lo
 
     private var mTabPagerInstance: Any? = null
 
+    override fun isEnabled(): Boolean =
+        !xprefs.getStringSet("hidetabs", null).isNullOrEmpty() ||
+                xprefs.getString("bottom_bar_mode", null)?.toIntOrNull() != null
+
     @Throws(Throwable::class)
     override fun doHook() {
         xprefs.getString("bottom_bar_mode", null)?.toIntOrNull()?.let { applyBottomBarMode(it) }
