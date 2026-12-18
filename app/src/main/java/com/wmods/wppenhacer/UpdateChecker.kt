@@ -12,6 +12,45 @@ import java.text.SimpleDateFormat
 import java.util.Locale
 import java.util.concurrent.TimeUnit
 
+/**
+ * Decides whether a GitHub release tag is newer than the installed build.
+ *
+ * Installed versionNames look like "1.7.1 (AB33313F)" and release tags look like
+ * "1.7.1-63808526". Comparing only the build hash wrongly reported an update for
+ * any local build whose commit differs from the tagged release commit, even when
+ * it already carries the same version. Compare the numeric version instead and
+ * use the hash only as a fallback for tags without a version number.
+ */
+internal object UpdateVersion {
+    private val installedPattern = Regex("""^\s*(\d+(?:\.\d+)*)""")
+    private val tagPattern = Regex("""^\s*(\d+(?:\.\d+)*)(?:-(.+))?\s*$""")
+
+    fun isRemoteNewer(installedVersionName: String, remoteTag: String): Boolean {
+        val remoteMatch = tagPattern.find(remoteTag)
+        val remoteVersion = parseSegments(remoteMatch?.groupValues?.get(1))
+        if (remoteVersion == null) {
+            val hash = remoteTag.split("-").getOrNull(1)?.trim().orEmpty()
+            return hash.isNotEmpty() &&
+                    !installedVersionName.lowercase().contains(hash.lowercase())
+        }
+        val installedVersion =
+            parseSegments(installedPattern.find(installedVersionName)?.groupValues?.get(1))
+                ?: return true
+        val length = maxOf(installedVersion.size, remoteVersion.size)
+        for (i in 0 until length) {
+            val installedPart = installedVersion.getOrElse(i) { 0 }
+            val remotePart = remoteVersion.getOrElse(i) { 0 }
+            if (installedPart != remotePart) return remotePart > installedPart
+        }
+        return false
+    }
+
+    private fun parseSegments(raw: String?): List<Int>? {
+        if (raw.isNullOrBlank()) return null
+        return raw.split('.').map { it.toIntOrNull() ?: return null }
+    }
+}
+
 class UpdateChecker(private val mActivity: Activity) : Runnable {
 
     companion object {
@@ -34,6 +73,7 @@ class UpdateChecker(private val mActivity: Activity) : Runnable {
                 .url(LATEST_RELEASE_API)
                 .build()
 
+            val tagName: String
             val hash: String
             val changelog: String
             val publishedAt: String
@@ -43,7 +83,7 @@ class UpdateChecker(private val mActivity: Activity) : Runnable {
 
                 val content = response.body.string()
                 val release = JSONObject(content)
-                val tagName = release.optString("tag_name", "")
+                tagName = release.optString("tag_name", "")
 
                 if (tagName.isBlank()) return
 
@@ -62,7 +102,7 @@ class UpdateChecker(private val mActivity: Activity) : Runnable {
             }
 
             val isNewVersion =
-                !packageInfo.versionName!!.lowercase().contains(hash.lowercase().trim())
+                UpdateVersion.isRemoteNewer(packageInfo.versionName.orEmpty(), tagName)
             val isIgnored = WppCore.getPrivString("ignored_version", "") == hash
 
             if (isNewVersion && !isIgnored) {
