@@ -4,8 +4,8 @@ This document describes the changes made to WaEnhancer to reduce the time the mo
 adds to WhatsApp's cold start, and to stop installing hooks for features the user
 never enabled.
 
-Base revision: `master` @ `88f9e7d` (v1.7.0), merged onto upstream v1.7.1
-(`63808526`) as `ab33313f`.
+Base revision: `master` @ `88f9e7d` (v1.7.0), rebased onto upstream v1.7.2
+(`a99e1771`).
 Status: **built and packaged, not yet verified on a device.** No runtime measurements
 are claimed below; see [Verification status](#verification-status).
 
